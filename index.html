@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rugby Training Week</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div><h1>Rugby training week</h1><p style="margin:.35rem 0 0">Rate your skills and get a week of training.</p></div></header>
+<main>
+  <h2>About you</h2>
+  <label for="age">Age</label>
+  <input id="age" type="number" min="14" max="23">
+  <label for="group">Which targets?</label>
+  <select id="group"><option value="">Choose boys or girls</option><option value="boys">Boys</option><option value="girls">Girls</option></select>
+  <label for="weight">Weight (lb or kg, use the same unit for lifts)</label>
+  <input id="weight" type="number">
+  <fieldset><legend>Injuries or pain right now (leave empty if none)</legend><div class="checks" id="injuries"></div></fieldset>
+  <label for="position">Position</label>
+  <select id="position"><option value="">Choose your position</option></select>
+  <fieldset><legend>Training days per week</legend><div class="seg" id="days"></div></fieldset>
+  <label for="season">Time of season</label>
+  <select id="season"><option value="">Choose one</option><option value="off">Off-season</option><option value="pre">Pre-season</option><option value="in">In-season (Saturday games)</option></select>
+  <fieldset><legend>What can you train with?</legend><div class="checks" id="kit"></div></fieldset>
+  <h2>Your fitness</h2>
+  <label for="bronco">Bronco time (minutes:seconds)</label>
+  <input id="bronco" type="text" placeholder="5:30">
+  <label for="forty">40 yard dash (seconds)</label>
+  <input id="forty" type="number" step="0.01">
+  <p>Lifts are optional. Skip any you haven’t tested, and only max out with a coach.</p>
+  <label for="bench">Bench press</label>
+  <input id="bench" type="number">
+  <label for="squat">Squat</label>
+  <input id="squat" type="number">
+  <label for="clean">Power clean</label>
+  <input id="clean" type="number">
+  <label for="snatch">Snatch</label>
+  <input id="snatch" type="number">
+  <h2>Your skills</h2>
+  <p>1 means it needs a lot of work. 5 means very strong.</p>
+  <div id="skills"></div>
+  <button type="button" id="build">Show my results</button>
+  <p id="error" role="alert"></p>
+  <section id="plan" hidden></section>
+  <button type="button" id="reset" class="quiet">Start over</button>
+  <details><summary>Suggested targets (for a coach to check)</summary>
+  <p>Rough estimates. Lifts are multiples of bodyweight.</p><div id="targets" class="scroll"></div></details>
+  <footer>Early test version. A coach hasn’t checked the targets, and this app is not medical advice. Answers are saved only in this browser.</footer>
+</main>
+<script src="targets.js"></script>
+<script src="plan.js"></script>
+<script src="app.js"></script>
+<script src="save.js"></script>
+</body>
+</html>
